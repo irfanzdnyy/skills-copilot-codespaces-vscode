@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arus Keuangan Bisnis</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Dashboard Arus Keuangan Bisnis</h1>
+      <p>Pantau pemasukan, pengeluaran, dan arus kas bersih secara real-time.</p>
+    </header>
+
+    <main>
+      <section class="card-grid" aria-label="Ringkasan keuangan">
+        <article class="card">
+          <h2>Total Pemasukan</h2>
+          <p id="total-income">Rp0</p>
+        </article>
+        <article class="card">
+          <h2>Total Pengeluaran</h2>
+          <p id="total-expense">Rp0</p>
+        </article>
+        <article class="card">
+          <h2>Arus Kas Bersih</h2>
+          <p id="net-cashflow">Rp0</p>
+        </article>
+      </section>
+
+      <section class="panel" aria-label="Input transaksi">
+        <h2>Tambah / Ubah Transaksi</h2>
+        <form id="transaction-form">
+          <input type="hidden" id="transaction-id" />
+          <div class="form-grid">
+            <label>
+              Tanggal
+              <input id="date" type="date" required />
+            </label>
+            <label>
+              Deskripsi
+              <input id="description" type="text" placeholder="Contoh: Penjualan toko" required />
+            </label>
+            <label>
+              Tipe
+              <select id="type" required>
+                <option value="income">Pemasukan</option>
+                <option value="expense">Pengeluaran</option>
+              </select>
+            </label>
+            <label>
+              Kategori
+              <input id="category" type="text" placeholder="Contoh: Operasional" required />
+            </label>
+            <label>
+              Jumlah (Rp)
+              <input id="amount" type="number" min="1" step="0.01" required />
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" id="submit-btn">Simpan Transaksi</button>
+            <button type="button" id="cancel-edit" class="secondary" hidden>Batal Ubah</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-label="Filter dan aksi">
+        <h2>Filter & Aksi Cepat</h2>
+        <div class="form-grid">
+          <label>
+            Cari deskripsi/kategori
+            <input id="search" type="search" placeholder="Cari transaksi" />
+          </label>
+          <label>
+            Bulan
+            <input id="month-filter" type="month" />
+          </label>
+          <label>
+            Tipe transaksi
+            <select id="type-filter">
+              <option value="all">Semua</option>
+              <option value="income">Pemasukan</option>
+              <option value="expense">Pengeluaran</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="button" id="export-btn" class="secondary">Ekspor CSV</button>
+          <button type="button" id="reset-btn" class="danger">Hapus Semua Data</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Daftar transaksi">
+        <h2>Daftar Transaksi</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Deskripsi</th>
+                <th>Kategori</th>
+                <th>Tipe</th>
+                <th>Jumlah</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Ringkasan kategori">
+        <h2>Ringkasan per Kategori (Bersih)</h2>
+        <ul id="category-summary"></ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
